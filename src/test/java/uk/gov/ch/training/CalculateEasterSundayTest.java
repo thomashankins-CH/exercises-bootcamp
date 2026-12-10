@@ -30,8 +30,6 @@ public class CalculateEasterSundayTest {
     @ParameterizedTest
     @MethodSource("easterSundayTestCases")
     public void testEasterSunday(int year, int[] expected) {
-        // 1582
-        // 2999
         CalculateEasterSunday calc = new CalculateEasterSunday();
         int[] easterSunday = calc.calculate(year);
 
