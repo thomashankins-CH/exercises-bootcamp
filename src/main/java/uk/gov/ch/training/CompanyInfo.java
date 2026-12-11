@@ -19,19 +19,19 @@ public class CompanyInfo {
         return criteria >= 2;
     }
 
-    public CompanySizes calculateCompanySize(int turnover, int balanceSheet, int employees) {
+    public CompanySize calculateCompanySize(int turnover, int balanceSheet, int employees) {
         if (meetsTwoCriteria(turnover, balanceSheet, employees, 1_000_000, 500_000, 10)) {
-            return CompanySizes.MICRO_ENTITY;
+            return CompanySize.MICRO_ENTITY;
         }
 
         if (meetsTwoCriteria(turnover, balanceSheet, employees, 15_000_000, 7_500_000, 50)) {
-            return CompanySizes.SMALL;
+            return CompanySize.SMALL;
         }
 
         if (meetsTwoCriteria(turnover, balanceSheet, employees, 54_000_000, 27_000_000, 250)) {
-            return CompanySizes.MEDIUM;
+            return CompanySize.MEDIUM;
         }
 
-        return CompanySizes.STANDARD;
+        return CompanySize.STANDARD;
     }
 }

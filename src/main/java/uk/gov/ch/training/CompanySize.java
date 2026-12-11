@@ -1,6 +1,6 @@
 package uk.gov.ch.training;
 
-public enum CompanySizes {
+public enum CompanySize {
     MICRO_ENTITY,
     SMALL,
     MEDIUM,
