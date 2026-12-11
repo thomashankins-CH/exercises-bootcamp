@@ -8,21 +8,18 @@ public final class Fraction {
     private int gcd;
 
     public Fraction() {
-        this.value = 1.0;
-        this.num = 1;
-        this.den = 1;
+        this(1, 1);
     }
 
     public Fraction(int num) {
-        this.value = num;
-        this.num = num;
-        this.den = 1;
+        this(num, 1);
     }
 
     public Fraction(int num, int den) {
         this.num = num;
         this.den = den;
-        this.value = (double) num / (double) den;
+        this.value = (double) num / den;
+        this.gcd = calculateGcd(this.num, this.den);
     }
 
     public Fraction(double decimalNumber) {
@@ -54,6 +51,14 @@ public final class Fraction {
         denX = denX / greatestCommonDenominator;
 
         return new Fraction(newNum, denX);
+    }
+
+    private int[] reduce(int a, int b) {
+        int greatestCommonDenominator = calculateGcd(a, b);
+        a = a / greatestCommonDenominator;
+        b = b / greatestCommonDenominator;
+
+        return new int[] {a, b};
     }
 
     public String describe() {
