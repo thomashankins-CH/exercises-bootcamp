@@ -37,10 +37,19 @@ public class FractionTests {
     }
 
     @Test
+    public void fractionMultiplication() {
+        Fraction fraction1 = new Fraction(1, 2);
+        Fraction fraction2 = new Fraction(2, 8);
+        Fraction expected = new Fraction(1, 8);
+        assertEquals(expected.describe(), fraction1.multiply(fraction2).describe());
+        assertEquals(expected.toDouble(), fraction1.multiply(fraction2).toDouble());
+    }
+
+    @Test
     public void reduceFraction() {
         Fraction fraction = new Fraction(15,45);
         Fraction expected = new Fraction(1,3);
         assertEquals(expected.describe(), fraction.reduce().describe());
-        //assertEquals(expected.toDouble(), fraction.reduce().toDouble());
+        assertEquals(expected.toDouble(), fraction.reduce().toDouble());
     }
 }

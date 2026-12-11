@@ -2,10 +2,10 @@ package uk.gov.ch.training;
 
 public final class Fraction {
 
-    private double value;
-    private int num;
-    private int den;
-    private int gcd;
+    private final double value;
+    private final int num;
+    private final int den;
+    private final int gcd;
 
     public Fraction() {
         this(1, 1);
@@ -18,22 +18,16 @@ public final class Fraction {
     public Fraction(int num, int den) {
         this.num = num;
         this.den = den;
-        this.value = (double) num / den;
+        this.value = (double)num / den;
         this.gcd = calculateGcd(this.num, this.den);
     }
 
-    public Fraction(double decimalNumber) {
+    /*public Fraction(double decimalNumber) {
         // Add implementation
-    }
+    }*/
 
-    public static int calculateGcd(int a, int b) {
-        while (b != 0) {
-            int remainder = b;
-            b = a % b;
-            a = remainder;
-        }
-
-        return Math.abs(a);
+    private static int calculateGcd(int a, int b) {
+        return b == 0 ? Math.abs(a) : calculateGcd(b, a % b);
     }
 
     public Fraction add(Fraction fraction) {
@@ -45,19 +39,28 @@ public final class Fraction {
 
         int newNum = numX + num1X;
         int denX = den * den1;
-
         int greatestCommonDenominator = calculateGcd(newNum, denX);
-        newNum = newNum / greatestCommonDenominator;
-        denX = denX / greatestCommonDenominator;
 
-        return new Fraction(newNum, denX);
+        return reduce(newNum, denX, greatestCommonDenominator);
+    }
+
+    public Fraction multiply(Fraction fraction) {
+        int newNum = num * fraction.getNum();
+        int newDen = den * fraction.getDen();
+        int greatestCommonDenominator = calculateGcd(newNum, newDen);
+
+        return reduce(newNum, newDen, greatestCommonDenominator);
+    }
+
+    private Fraction reduce(int newNum, int newDen, int gcd) {
+        newNum = newNum / gcd;
+        newDen = newDen / gcd;
+
+        return new Fraction(newNum, newDen);
     }
 
     public Fraction reduce() {
-        num = num / gcd;
-        den = den / gcd;
-
-        return new Fraction(num, den);
+        return reduce(num, den, gcd);
     }
 
     public String describe() {
