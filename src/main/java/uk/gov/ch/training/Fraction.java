@@ -53,12 +53,11 @@ public final class Fraction {
         return new Fraction(newNum, denX);
     }
 
-    private int[] reduce(int a, int b) {
-        int greatestCommonDenominator = calculateGcd(a, b);
-        a = a / greatestCommonDenominator;
-        b = b / greatestCommonDenominator;
+    public Fraction reduce() {
+        num = num / gcd;
+        den = den / gcd;
 
-        return new int[] {a, b};
+        return new Fraction(num, den);
     }
 
     public String describe() {

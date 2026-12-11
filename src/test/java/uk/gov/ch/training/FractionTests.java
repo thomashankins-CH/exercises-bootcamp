@@ -35,4 +35,12 @@ public class FractionTests {
         assertEquals(expected.describe(), fraction1.add(fraction2).describe());
         assertEquals(expected.toDouble(), fraction1.add(fraction2).toDouble());
     }
+
+    @Test
+    public void reduceFraction() {
+        Fraction fraction = new Fraction(15,45);
+        Fraction expected = new Fraction(1,3);
+        assertEquals(expected.describe(), fraction.reduce().describe());
+        //assertEquals(expected.toDouble(), fraction.reduce().toDouble());
+    }
 }
