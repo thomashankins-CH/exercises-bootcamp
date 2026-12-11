@@ -16,6 +16,10 @@ public final class Fraction {
     }
 
     public Fraction(int num, int den) {
+        if (den == 0) {
+            throw new IllegalArgumentException("Denominator cannot be zero");
+        }
+
         this.num = num;
         this.den = den;
         this.value = (double)num / den;
@@ -31,22 +35,38 @@ public final class Fraction {
     }
 
     public Fraction add(Fraction fraction) {
-        int num1 = fraction.getNum();
-        int den1 = fraction.getDen();
-
-        int numX = num * den1;
-        int num1X = num1 * den;
+        int numX = num * fraction.den;
+        int num1X = fraction.num * den;
 
         int newNum = numX + num1X;
-        int denX = den * den1;
-        int greatestCommonDenominator = calculateGcd(newNum, denX);
+        int newDen = den * fraction.den;
+        int greatestCommonDenominator = calculateGcd(newNum, newDen);
 
-        return reduce(newNum, denX, greatestCommonDenominator);
+        return reduce(newNum, newDen, greatestCommonDenominator);
+    }
+
+    public Fraction subtract(Fraction fraction) {
+        int numX = num * fraction.den;
+        int num1X = fraction.num * den;
+
+        int newNum = numX - num1X;
+        int newDen = den * fraction.den;
+        int greatestCommonDenominator = calculateGcd(newNum, newDen);
+
+        return reduce(newNum, newDen, greatestCommonDenominator);
     }
 
     public Fraction multiply(Fraction fraction) {
-        int newNum = num * fraction.getNum();
-        int newDen = den * fraction.getDen();
+        int newNum = num * fraction.num;
+        int newDen = den * fraction.den;
+        int greatestCommonDenominator = calculateGcd(newNum, newDen);
+
+        return reduce(newNum, newDen, greatestCommonDenominator);
+    }
+
+    public Fraction divide(Fraction fraction) {
+        int newNum = num * fraction.den;
+        int newDen = den * fraction.num;
         int greatestCommonDenominator = calculateGcd(newNum, newDen);
 
         return reduce(newNum, newDen, greatestCommonDenominator);
@@ -69,13 +89,5 @@ public final class Fraction {
 
     public double toDouble() {
         return value;
-    }
-
-    public int getNum() {
-        return this.num;
-    }
-
-    public int getDen() {
-        return this.den;
     }
 }
